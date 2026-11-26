@@ -5,6 +5,9 @@ export async function getCategories(): Promise<Category[] | null> {
   try {
     const res = await fetch(
       "https://ecommerce.routemisr.com/api/v1/categories",
+      {
+        cache: "force-cache",
+      },
     );
 
     if (!res.ok) throw new Error(`Request failed: ${res.status}`);
@@ -19,14 +22,16 @@ export async function getCategories(): Promise<Category[] | null> {
 
 export async function getproducts(): Promise<Product[] | null> {
   try {
-    const res = await fetch("https://ecommerce.routemisr.com/api/v1/products");
+    const res = await fetch("https://ecommerce.routemisr.com/api/v1/products", {
+      next: { revalidate: 3600 },
+    });
 
     if (!res.ok) throw new Error(`Request failed: ${res.status}`);
 
     const json = await res.json();
     return json.data;
   } catch (error) {
-    console.error("getCategories error:", error);
+    console.error("getproducts error:", error);
     return null;
   }
 }
@@ -37,6 +42,7 @@ export async function getOneProduct(
   try {
     const res = await fetch(
       `https://ecommerce.routemisr.com/api/v1/products/${id}`,
+      { next: { revalidate: 300 } }
     );
 
     if (!res.ok) throw new Error(`Request failed: ${res.status}`);
@@ -55,6 +61,7 @@ export async function getRelatedProducts(
   try {
     const res = await fetch(
       `https://ecommerce.routemisr.com/api/v1/products?category=${categoryId}`,
+      { next: { revalidate: 3600 } },
     );
     if (!res.ok) throw new Error(`Request failed: ${res.status}`);
 

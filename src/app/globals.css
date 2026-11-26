@@ -194,3 +194,17 @@
 .swiper .swiper-pagination-bullet:hover {
   opacity: 1 !important;
 }
+
+@layer components {
+  .form-control {
+    @apply w-full px-4 py-3 rounded-lg border border-gray-300 bg-white text-sm
+           placeholder:text-gray-400 transition-all
+           focus:outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn {
+    @apply px-4 py-3 rounded-lg font-medium cursor-pointer
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+}

@@ -6,6 +6,11 @@ import CategoriesSection from "./_components/Home/ShopByCategories";
 import PromoBanners from "./_components/Home/AdsCards";
 import FeaturedProducts from "./_components/Home/FeaturedProducts";
 import NewsletterAndPerks from "./_components/Home/NewsletterAndPerks";
+import { Suspense } from "react";
+import {
+  CategoriesSkeleton,
+  FeaturedProductsSkeleton,
+} from "./_components/Home/Skeletons";
 
 const slides = [
   {
@@ -48,9 +53,17 @@ export default function Home() {
           <HeroSlide key={slide.title} {...slide} />
         ))}
       </Carousel>
-      <CategoriesSection />
+
+      <Suspense fallback={<CategoriesSkeleton />}>
+        <CategoriesSection />
+      </Suspense>
+
       <PromoBanners />
-      <FeaturedProducts />
+
+      <Suspense fallback={<FeaturedProductsSkeleton />}>
+        <FeaturedProducts />
+      </Suspense>
+
       <NewsletterAndPerks />
     </>
   );
