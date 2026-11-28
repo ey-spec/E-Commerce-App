@@ -11,6 +11,7 @@ import {
   FaMagnifyingGlass,
   FaRegHeart,
   FaRegUser,
+  FaRightFromBracket,
   FaXmark,
 } from "react-icons/fa6";
 import {
@@ -20,6 +21,7 @@ import {
   SheetTitle,
   SheetClose,
 } from "@/components/ui/sheet";
+import { signOut, useSession } from "next-auth/react";
 
 const navLinks = [
   { label: "Home", href: "/" },
@@ -54,6 +56,12 @@ const categories = [
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
+  const { status } = useSession();
+
+  const handleLogout = () => {
+    close();
+    signOut({ callbackUrl: "/login" });
+  };
 
   return (
     <header className="sticky top-0 z-40 bg-white shadow-sm">
@@ -156,13 +164,23 @@ export default function Navbar() {
               <FaCartShopping className="text-xl text-gray-500 group-hover:text-primary-600 transition-colors" />
             </Link>
 
-            <Link
-              href="/login"
-              className="hidden lg:flex items-center gap-2 ml-2 px-5 py-2.5 rounded-full bg-primary-600 hover:bg-primary-700 text-white text-sm font-semibold transition-colors shadow-sm shadow-primary-600/20"
-            >
-              <FaRegUser className="text-xs" />
-              Sign In
-            </Link>
+            {status === "authenticated" ? (
+              <button
+                onClick={handleLogout}
+                className="hidden lg:flex items-center gap-2 ml-2 px-5 py-2.5 rounded-full bg-red-500 hover:bg-red-600 text-white text-sm font-semibold transition-colors shadow-sm shadow-red-500/20"
+              >
+                <FaRightFromBracket className="text-xs" />
+                Logout
+              </button>
+            ) : status === "unauthenticated" ? (
+              <Link
+                href="/login"
+                className="hidden lg:flex items-center gap-2 ml-2 px-5 py-2.5 rounded-full bg-primary-600 hover:bg-primary-700 text-white text-sm font-semibold transition-colors shadow-sm shadow-primary-600/20"
+              >
+                <FaRegUser className="text-xs" />
+                Sign In
+              </Link>
+            ) : null}
 
             <button
               onClick={() => setOpen(true)}
@@ -253,22 +271,34 @@ export default function Navbar() {
 
           <div className="mx-4 border-t border-gray-100" />
 
-          <div className="p-4 grid grid-cols-2 gap-3">
-            <Link
-              href="/login"
-              onClick={close}
-              className="flex items-center justify-center px-4 py-3 rounded-xl bg-primary-600 text-white font-semibold hover:bg-primary-700 transition-colors"
-            >
-              Sign In
-            </Link>
-            <Link
-              href="/register"
-              onClick={close}
-              className="flex items-center justify-center px-4 py-3 rounded-xl border-2 border-primary-600 text-primary-600 font-semibold hover:bg-primary-50 transition-colors"
-            >
-              Sign Up
-            </Link>
-          </div>
+          {status === "authenticated" ? (
+            <div className="p-4">
+              <button
+                onClick={handleLogout}
+                className="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-red-500 text-white font-semibold hover:bg-red-600 transition-colors"
+              >
+                <FaRightFromBracket />
+                Logout
+              </button>
+            </div>
+          ) : status === "unauthenticated" ? (
+            <div className="p-4 grid grid-cols-2 gap-3">
+              <Link
+                href="/login"
+                onClick={close}
+                className="flex items-center justify-center px-4 py-3 rounded-xl bg-primary-600 text-white font-semibold hover:bg-primary-700 transition-colors"
+              >
+                Sign In
+              </Link>
+              <Link
+                href="/register"
+                onClick={close}
+                className="flex items-center justify-center px-4 py-3 rounded-xl border-2 border-primary-600 text-primary-600 font-semibold hover:bg-primary-50 transition-colors"
+              >
+                Sign Up
+              </Link>
+            </div>
+          ) : null}
 
           <Link
             href="/contact"

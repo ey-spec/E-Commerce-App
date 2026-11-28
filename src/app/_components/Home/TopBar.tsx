@@ -1,5 +1,8 @@
+"use client";
+
 import Link from "next/link";
 import React from "react";
+import { signOut, useSession } from "next-auth/react";
 import {
   FaTruck,
   FaGift,
@@ -7,9 +10,11 @@ import {
   FaEnvelope,
   FaUser,
   FaUserPlus,
+  FaRightFromBracket,
 } from "react-icons/fa6";
 
 export default function TopBar() {
+  const { status } = useSession();
   return (
     <div className="hidden lg:block text-sm border-b border-gray-100">
       <div className="container mx-auto px-4">
@@ -20,7 +25,9 @@ export default function TopBar() {
                 className="text-primary-600 text-xs"
                 aria-hidden="true"
               />
-              <span className="font-medium">Free Shipping on Orders 500 EGP</span>
+              <span className="font-medium">
+                Free Shipping on Orders 500 EGP
+              </span>
             </span>
             <span className="flex items-center gap-2">
               <FaGift className="text-primary-600 text-xs" aria-hidden="true" />
@@ -49,20 +56,32 @@ export default function TopBar() {
             <span className="w-px h-4 bg-gray-200"></span>
 
             <div className="flex items-center gap-4">
-              <Link
-                href="/login"
-                className="flex items-center gap-1.5 text-gray-600 hover:text-primary-600 transition-colors"
-              >
-                <FaUser className="text-xs" aria-hidden="true" />
-                <span>Sign In</span>
-              </Link>
-              <Link
-                href="/register"
-                className="flex items-center gap-1.5 text-gray-600 hover:text-primary-600 transition-colors"
-              >
-                <FaUserPlus className="text-xs" aria-hidden="true" />
-                <span>Sign Up</span>
-              </Link>
+              {status === "authenticated" ? (
+                <button
+                  onClick={() => signOut({ callbackUrl: "/login" })}
+                  className="flex items-center gap-1.5 text-gray-600 hover:text-red-500 transition-colors"
+                >
+                  <FaRightFromBracket className="text-xs" aria-hidden="true" />
+                  <span>Logout</span>
+                </button>
+              ) : status === "unauthenticated" ? (
+                <>
+                  <Link
+                    href="/login"
+                    className="flex items-center gap-1.5 text-gray-600 hover:text-primary-600 transition-colors"
+                  >
+                    <FaUser className="text-xs" aria-hidden="true" />
+                    <span>Sign In</span>
+                  </Link>
+                  <Link
+                    href="/register"
+                    className="flex items-center gap-1.5 text-gray-600 hover:text-primary-600 transition-colors"
+                  >
+                    <FaUserPlus className="text-xs" aria-hidden="true" />
+                    <span>Sign Up</span>
+                  </Link>
+                </>
+              ) : null}
             </div>
           </div>
         </div>

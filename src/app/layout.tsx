@@ -6,6 +6,7 @@ import Navbar from "./_components/Navbar";
 import TopBar from "./_components/Home/TopBar";
 import Footer from "./_components/Footer";
 import ToastProvider from "./_components/ToastProvider";
+import MyProvider from "./_components/MyProvider";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
@@ -32,11 +33,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       )}
     >
       <body className="min-h-screen flex flex-col">
-        <TopBar />
-        <Navbar />
-        <main className="flex-1 min-w-0">{children}</main>
-        <ToastProvider />
-        <Footer />
+       <MyProvider>
+          <TopBar />
+          <Navbar />
+          <main className="flex-1 min-w-0">{children}</main>
+          <ToastProvider />
+          <Footer />
+        </MyProvider>
       </body>
     </html>
   );

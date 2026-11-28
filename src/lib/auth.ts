@@ -1,6 +1,7 @@
 // src/lib/auth.ts
 import type { NextAuthOptions } from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
+import { jwtDecode, JwtPayload } from "jwt-decode";
 
 export const authOptions: NextAuthOptions = {
   providers: [
@@ -28,11 +29,13 @@ export const authOptions: NextAuthOptions = {
 
           if (!res.ok) throw new Error(json.message ?? "Login failed");
 
+          const jwt: { id: string } = jwtDecode(json.token);
+
           return {
-            id: json.user.email,
+            id: jwt.id,
             name: json.user.name,
             email: json.user.email,
-            token: json.token,
+            accesstoken: json.token,
           };
         } catch (error) {
           throw new Error(
@@ -45,7 +48,20 @@ export const authOptions: NextAuthOptions = {
 
   pages: {
     signIn: "/login",
-    error: "/login",
+  },
+
+  // executes after successfull login or user refresh
+
+  callbacks: {
+    jwt({ token, user }) {
+      if (user) token.routeToken = user.accesstoken;
+      return token;
+    },
+
+    session({ session, token }) {
+      session.id = token.sub as string;
+      return session;
+    },
   },
 
   session: {
