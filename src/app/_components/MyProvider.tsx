@@ -1,6 +1,11 @@
 "use client";
 import { SessionProvider } from "next-auth/react";
+import { WishlistProvider } from "@/context/WishlistContext";
 
-export default function MyProvider({ children }: {children : React.ReactNode}) {
-  return <SessionProvider>{children}</SessionProvider>;
+export default function MyProvider({ children }: { children: React.ReactNode }) {
+  return (
+    <SessionProvider>
+      <WishlistProvider>{children}</WishlistProvider>
+    </SessionProvider>
+  );
 }

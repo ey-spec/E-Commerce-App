@@ -22,6 +22,7 @@ import {
   SheetClose,
 } from "@/components/ui/sheet";
 import { signOut, useSession } from "next-auth/react";
+import { useWishlist } from "@/context/WishlistContext";
 
 const navLinks = [
   { label: "Home", href: "/" },
@@ -54,6 +55,7 @@ const categories = [
 ];
 
 export default function Navbar() {
+  const { count } = useWishlist();
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
   const { status } = useSession();
@@ -154,6 +156,11 @@ export default function Navbar() {
               className="relative p-2.5 rounded-full hover:bg-gray-100 transition-colors group"
             >
               <FaRegHeart className="text-xl text-gray-500 group-hover:text-primary-600 transition-colors" />
+              {count > 0 && (
+                <span className="absolute top-0.5 right-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-red-500 px-1 text-[10px] font-bold text-white">
+                  {count}
+                </span>
+              )}
             </Link>
 
             <Link

@@ -4,12 +4,12 @@ import {
   FaArrowsRotate,
   FaPlus,
   FaRegEye,
-  FaRegHeart,
   FaRegStar,
   FaStar,
   FaStarHalfStroke,
 } from "react-icons/fa6";
 import type { Product } from "@/api/types/product";
+import CardHeart from "../Wishlist/CardHeart";
 
 function getSale(price: number, priceAfterDiscount?: number) {
   const hasDiscount =
@@ -46,13 +46,8 @@ export default function ProductCard({ product }: { product: Product }) {
         />
 
         <div className="absolute top-3 right-3 flex flex-col gap-2">
-          <button
-            type="button"
-            aria-label="Add to wishlist"
-            className="flex size-8 items-center justify-center rounded-full bg-white text-gray-600 shadow-sm transition-colors hover:text-red-500"
-          >
-            <FaRegHeart />
-          </button>
+          <CardHeart productId={product._id} />
+
           <button
             type="button"
             aria-label="Compare"

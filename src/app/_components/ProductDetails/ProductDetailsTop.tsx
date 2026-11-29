@@ -10,7 +10,6 @@ import {
   FaHouse,
   FaMinus,
   FaPlus,
-  FaRegHeart,
   FaRegStar,
   FaRotateLeft,
   FaShareNodes,
@@ -20,6 +19,7 @@ import {
   FaTruck,
 } from "react-icons/fa6";
 import type { ProductDetails } from "@/api/types/product";
+import DetailsHeart from "../Wishlist/DetailsHeart";
 
 const perks = [
   { icon: FaTruck, title: "Free Delivery", text: "Orders over $50" },
@@ -273,13 +273,8 @@ export default function ProductDetailsTop({
             </div>
 
             <div className="mt-3 flex gap-3">
-              <button
-                type="button"
-                className="flex h-11 flex-1 items-center justify-center gap-2 rounded-lg border border-gray-200 text-sm font-medium text-gray-700 transition-colors hover:border-primary-600 hover:text-primary-600"
-              >
-                <FaRegHeart aria-hidden="true" />
-                Add to Wishlist
-              </button>
+              <DetailsHeart productId={product._id} />
+              
               <button
                 type="button"
                 aria-label="Share"
