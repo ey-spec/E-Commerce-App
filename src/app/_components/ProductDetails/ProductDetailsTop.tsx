@@ -20,6 +20,7 @@ import {
 } from "react-icons/fa6";
 import type { ProductDetails } from "@/api/types/product";
 import DetailsHeart from "../Wishlist/DetailsHeart";
+import AddToCartBtn from "../Cart/AddToCartBtn";
 
 const perks = [
   { icon: FaTruck, title: "Free Delivery", text: "Orders over $50" },
@@ -254,14 +255,14 @@ export default function ProductDetailsTop({
 
             {/* Actions */}
             <div className="mt-4 flex flex-col gap-3 sm:flex-row">
-              <button
-                type="button"
+              <AddToCartBtn
+                productId={product._id}
                 disabled={!inStock}
-                className="flex h-11 flex-1 items-center justify-center gap-2 rounded-lg bg-primary-600 text-sm font-semibold text-white transition-colors hover:bg-primary-700 disabled:cursor-not-allowed disabled:opacity-50"
+                className="flex h-11 flex-1 items-center justify-center gap-2 rounded-lg bg-primary-600 text-sm font-semibold text-white transition-colors enabled:hover:bg-primary-700 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <FaCartShopping aria-hidden="true" />
                 Add to Cart
-              </button>
+              </AddToCartBtn>
               <button
                 type="button"
                 disabled={!inStock}
@@ -274,7 +275,7 @@ export default function ProductDetailsTop({
 
             <div className="mt-3 flex gap-3">
               <DetailsHeart productId={product._id} />
-              
+
               <button
                 type="button"
                 aria-label="Share"

@@ -7,7 +7,7 @@ export default function ToastProvider() {
   return (
     <ToastContainer
       position="top-right"
-      autoClose={3500}
+      autoClose={1500}
       transition={Slide}
       closeButton={false}
       newestOnTop

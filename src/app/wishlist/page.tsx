@@ -8,6 +8,8 @@ import {
   FaArrowRight,
 } from "react-icons/fa6";
 import RemoveWishlistButton from "../_components/Wishlist/RemoveWishlistButton";
+import AddToCartBtn from "../_components/Cart/AddToCartBtn";
+import WishlistCartAction from "../_components/Wishlist/WishlistCartAction";
 
 export default async function WishlistPage() {
   const wishlist = await getWishlist();
@@ -142,10 +144,7 @@ export default async function WishlistPage() {
 
                   {/* Actions */}
                   <div className="md:col-span-2 flex items-center gap-2 md:justify-center">
-                    <button className="flex-1 md:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium transition-all bg-primary-600 text-white hover:bg-primary-700">
-                      <FaCartShopping className="text-xs" />
-                      <span className="md:hidden lg:inline">Add to Cart</span>
-                    </button>
+                    <WishlistCartAction productId={product._id} />
                     <RemoveWishlistButton productId={product._id} />
                   </div>
                 </div>

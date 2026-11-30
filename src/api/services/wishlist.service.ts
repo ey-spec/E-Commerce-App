@@ -1,7 +1,5 @@
-// services/wishlist.service.ts (no "use server")
 import { getMyToken } from "@/utils";
 import { WishlistResponse } from "../types/wishlist";
-import { cache } from "react";
 
 export async function getWishlist(): Promise<WishlistResponse | null> {
   const token = await getMyToken();

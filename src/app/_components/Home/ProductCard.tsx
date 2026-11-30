@@ -10,6 +10,8 @@ import {
 } from "react-icons/fa6";
 import type { Product } from "@/api/types/product";
 import CardHeart from "../Wishlist/CardHeart";
+import AddToCartBtn from "../Cart/AddToCartBtn";
+
 
 function getSale(price: number, priceAfterDiscount?: number) {
   const hasDiscount =
@@ -110,13 +112,12 @@ export default function ProductCard({ product }: { product: Product }) {
               </span>
             )}
           </div>
-          <button
-            type="button"
-            aria-label="Add to cart"
-            className="flex size-10 items-center justify-center rounded-full bg-primary-600 text-white"
+          <AddToCartBtn 
+            productId={product._id}
+            className="flex size-10 items-center justify-center rounded-full bg-primary-600 text-white disabled:cursor-not-allowed disabled:opacity-60"
           >
             <FaPlus />
-          </button>
+          </AddToCartBtn>
         </div>
       </div>
     </div>

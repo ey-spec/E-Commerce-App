@@ -23,6 +23,7 @@ import {
 } from "@/components/ui/sheet";
 import { signOut, useSession } from "next-auth/react";
 import { useWishlist } from "@/context/WishlistContext";
+import { useCart } from "@/context/Cart.context";
 
 const navLinks = [
   { label: "Home", href: "/" },
@@ -55,7 +56,8 @@ const categories = [
 ];
 
 export default function Navbar() {
-  const { count } = useWishlist();
+  const { count: wishlistCount } = useWishlist();
+  const { count: cartCount } = useCart();
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
   const { status } = useSession();
@@ -156,9 +158,9 @@ export default function Navbar() {
               className="relative p-2.5 rounded-full hover:bg-gray-100 transition-colors group"
             >
               <FaRegHeart className="text-xl text-gray-500 group-hover:text-primary-600 transition-colors" />
-              {count > 0 && (
+              {wishlistCount > 0 && (
                 <span className="absolute top-0.5 right-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-red-500 px-1 text-[10px] font-bold text-white">
-                  {count}
+                  {wishlistCount}
                 </span>
               )}
             </Link>
@@ -169,6 +171,11 @@ export default function Navbar() {
               className="relative p-2.5 rounded-full hover:bg-gray-100 transition-colors group"
             >
               <FaCartShopping className="text-xl text-gray-500 group-hover:text-primary-600 transition-colors" />
+              {cartCount > 0 && (
+                <span className="absolute top-0.5 right-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-primary-600 px-1 text-[10px] font-bold text-white">
+                  {cartCount}
+                </span>
+              )}
             </Link>
 
             {status === "authenticated" ? (
