@@ -1,4 +1,4 @@
-import { getCategories } from "@/api/services/home.service";
+import { getCategories } from "@/api/services/categories.service";
 import Image from "next/image";
 import Link from "next/link";
 import { FaArrowRight, FaTriangleExclamation } from "react-icons/fa6";

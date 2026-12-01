@@ -24,6 +24,7 @@ import {
 import { signOut, useSession } from "next-auth/react";
 import { useWishlist } from "@/context/WishlistContext";
 import { useCart } from "@/context/Cart.context";
+import { Category } from "@/api/types/category";
 
 const navLinks = [
   { label: "Home", href: "/" },
@@ -38,24 +39,7 @@ const mobileLinks = [
   { label: "Brands", href: "/brands" },
 ];
 
-const categories = [
-  { label: "All Categories", href: "/categories" },
-  { label: "Electronics", href: "/products?category=6439d58a0049ad0b52b9003f" },
-  {
-    label: "Women's Fashion",
-    href: "/products?category=6439d5b90049ad0b52b90048",
-  },
-  {
-    label: "Men's Fashion",
-    href: "/products?category=6439d2d167d9aa4ca970649f",
-  },
-  {
-    label: "Beauty & Health",
-    href: "/products?category=6439d40367d9aa4ca97064a8",
-  },
-];
-
-export default function Navbar() {
+export default function Navbar({ categories }: { categories: Category[] }) {
   const { count: wishlistCount } = useWishlist();
   const { count: cartCount } = useCart();
   const [open, setOpen] = useState(false);
@@ -113,13 +97,19 @@ export default function Navbar() {
               </button>
               <div className="absolute top-full left-0 pt-1 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
                 <div className="bg-white border border-gray-100 rounded-xl shadow-xl py-2 min-w-[200px]">
+                  <Link
+                    href="/categories"
+                    className="block px-4 py-2.5 text-gray-600 hover:text-primary-600 hover:bg-primary-50 transition-colors"
+                  >
+                    All Categories
+                  </Link>
                   {categories.map((cat) => (
                     <Link
-                      key={cat.href}
-                      href={cat.href}
+                      key={cat._id}
+                      href={`/products?category=${cat._id}`}
                       className="block px-4 py-2.5 text-gray-600 hover:text-primary-600 hover:bg-primary-50 transition-colors"
                     >
-                      {cat.label}
+                      {cat.name}
                     </Link>
                   ))}
                 </div>

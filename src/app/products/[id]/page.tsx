@@ -1,4 +1,4 @@
-import { getOneProduct, getRelatedProducts } from "@/api/services/home.service";
+import { getOneProduct, getRelatedProducts } from "@/api/services/products.service";
 import ProductDetailsTop from "@/app/_components/ProductDetails/ProductDetailsTop";
 import ProductTabs from "@/app/_components/ProductDetails/ProductsTabs";
 import RelatedProducts from "@/app/_components/ProductDetails/RelatedProducts";

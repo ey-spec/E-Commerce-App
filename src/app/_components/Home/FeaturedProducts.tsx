@@ -1,6 +1,6 @@
-import { getproducts } from "@/api/services/home.service";
 import { FaTriangleExclamation } from "react-icons/fa6";
 import ProductCard from "./ProductCard";
+import { getproducts } from "@/api/services/products.service";
 
 export default async function FeaturedProducts() {
   const products = await getproducts();

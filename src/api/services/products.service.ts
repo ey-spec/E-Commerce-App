@@ -1,31 +1,21 @@
-import { Category } from "../types/category";
 import { Product, ProductDetails } from "../types/product";
 
-export async function getCategories(): Promise<Category[] | null> {
+export async function getproducts(filters?: {
+  category?: string;
+  subcategory?: string;
+  brand?: string;
+}): Promise<Product[] | null> {
   try {
+    const params = new URLSearchParams();
+    if (filters?.category) params.set("category", filters.category);
+    if (filters?.subcategory) params.set("subcategory", filters.subcategory);
+    if (filters?.brand) params.set("brand", filters.brand);
+    const qs = params.toString();
+
     const res = await fetch(
-      "https://ecommerce.routemisr.com/api/v1/categories",
-      {
-        cache: "force-cache",
-      },
+      `https://ecommerce.routemisr.com/api/v1/products${qs ? `?${qs}` : ""}`,
+      { next: { revalidate: 3600 } },
     );
-
-    if (!res.ok) throw new Error(`Request failed: ${res.status}`);
-
-    const json = await res.json();
-    return json.data;
-  } catch (error) {
-    console.error("getCategories error:", error);
-    return null;
-  }
-}
-
-export async function getproducts(): Promise<Product[] | null> {
-  try {
-    const res = await fetch("https://ecommerce.routemisr.com/api/v1/products", {
-      next: { revalidate: 3600 },
-    });
-
     if (!res.ok) throw new Error(`Request failed: ${res.status}`);
 
     const json = await res.json();
@@ -42,7 +32,7 @@ export async function getOneProduct(
   try {
     const res = await fetch(
       `https://ecommerce.routemisr.com/api/v1/products/${id}`,
-      { next: { revalidate: 300 } }
+      { next: { revalidate: 300 } },
     );
 
     if (!res.ok) throw new Error(`Request failed: ${res.status}`);
