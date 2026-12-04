@@ -1,14 +1,18 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
   FaBars,
+  FaBoxOpen,
   FaCartShopping,
   FaChevronDown,
+  FaGear,
   FaHeadset,
   FaMagnifyingGlass,
+  FaRegAddressBook,
+  FaRegCircleUser,
   FaRegHeart,
   FaRegUser,
   FaRightFromBracket,
@@ -39,12 +43,40 @@ const mobileLinks = [
   { label: "Brands", href: "/brands" },
 ];
 
+const accountLinks = [
+  { label: "My Profile", href: "/profile", icon: FaRegUser },
+  { label: "My Orders", href: "/allorders", icon: FaBoxOpen },
+  { label: "My Wishlist", href: "/wishlist", icon: FaRegHeart },
+  { label: "Addresses", href: "/profile/addresses", icon: FaRegAddressBook },
+  { label: "Settings", href: "/profile/settings", icon: FaGear },
+];
+
 export default function Navbar({ categories }: { categories: Category[] }) {
   const { count: wishlistCount } = useWishlist();
   const { count: cartCount } = useCart();
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
-  const { status } = useSession();
+  const { data: session, status } = useSession();
+  const [accountOpen, setAccountOpen] = useState(false);
+  const accountRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    function handleClickOutside(e: MouseEvent) {
+      if (
+        accountRef.current &&
+        !accountRef.current.contains(e.target as Node)
+      ) {
+        setAccountOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  let dropdownClass = "opacity-0 scale-95 invisible";
+  if (accountOpen) {
+    dropdownClass = "opacity-100 scale-100 visible";
+  }
 
   const handleLogout = () => {
     close();
@@ -168,15 +200,68 @@ export default function Navbar({ categories }: { categories: Category[] }) {
               )}
             </Link>
 
-            {status === "authenticated" ? (
-              <button
-                onClick={handleLogout}
-                className="hidden lg:flex items-center gap-2 ml-2 px-5 py-2.5 rounded-full bg-red-500 hover:bg-red-600 text-white text-sm font-semibold transition-colors shadow-sm shadow-red-500/20"
-              >
-                <FaRightFromBracket className="text-xs" />
-                Logout
-              </button>
-            ) : status === "unauthenticated" ? (
+            {/* Account dropdown (signed in) */}
+            {status === "authenticated" && (
+              <div ref={accountRef} className="hidden lg:block relative">
+                <button
+                  onClick={() => setAccountOpen(!accountOpen)}
+                  title="Account"
+                  className="relative p-2.5 rounded-full hover:bg-gray-100 transition-colors group"
+                >
+                  <FaRegCircleUser className="text-xl text-gray-500 group-hover:text-primary-600 transition-colors" />
+                </button>
+
+                <div
+                  className={`absolute right-0 top-full mt-2 w-64 bg-white border border-gray-100 rounded-2xl shadow-xl transition-all duration-200 origin-top-right ${dropdownClass}`}
+                >
+                  <div className="p-4 border-b border-gray-100">
+                    <div className="flex items-center gap-3">
+                      <div className="w-10 h-10 rounded-full bg-primary-100 flex items-center justify-center">
+                        <FaRegCircleUser className="text-xl text-primary-600" />
+                      </div>
+                      <div className="min-w-0">
+                        <p className="text-sm font-semibold text-gray-800 truncate">
+                          {session?.user?.name}
+                        </p>
+                        <p className="text-xs text-gray-400 truncate">
+                          {session?.user?.email}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="py-2">
+                    {accountLinks.map((link) => {
+                      const Icon = link.icon;
+                      return (
+                        <Link
+                          key={link.href}
+                          href={link.href}
+                          onClick={() => setAccountOpen(false)}
+                          className="flex items-center gap-3 px-4 py-2.5 text-sm text-gray-600 hover:text-primary-600 hover:bg-primary-50 transition-colors"
+                        >
+                          <Icon className="w-4 text-gray-400" />
+                          {link.label}
+                        </Link>
+                      );
+                    })}
+                  </div>
+
+                  <div className="border-t border-gray-100 py-2">
+                    <button
+                      onClick={handleLogout}
+                      className="flex items-center gap-3 px-4 py-2.5 text-sm text-red-500 hover:bg-red-50 transition-colors w-full text-left"
+                    >
+                      <FaRightFromBracket className="w-4" />
+                      Sign Out
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Sign in button (signed out) */}
+            {status === "unauthenticated" && (
               <Link
                 href="/login"
                 className="hidden lg:flex items-center gap-2 ml-2 px-5 py-2.5 rounded-full bg-primary-600 hover:bg-primary-700 text-white text-sm font-semibold transition-colors shadow-sm shadow-primary-600/20"
@@ -184,7 +269,7 @@ export default function Navbar({ categories }: { categories: Category[] }) {
                 <FaRegUser className="text-xs" />
                 Sign In
               </Link>
-            ) : null}
+            )}
 
             <button
               onClick={() => setOpen(true)}
@@ -271,11 +356,23 @@ export default function Navbar({ categories }: { categories: Category[] }) {
               </div>
               <span className="font-medium text-gray-700">Cart</span>
             </Link>
+            {status === "authenticated" && (
+              <Link
+                href="/allorders"
+                onClick={close}
+                className="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary-50 transition-colors"
+              >
+                <div className="w-9 h-9 rounded-full bg-primary-50 flex items-center justify-center">
+                  <FaBoxOpen className="text-primary-600" />
+                </div>
+                <span className="font-medium text-gray-700">My Orders</span>
+              </Link>
+            )}
           </div>
 
           <div className="mx-4 border-t border-gray-100" />
 
-          {status === "authenticated" ? (
+          {status === "authenticated" && (
             <div className="p-4">
               <button
                 onClick={handleLogout}
@@ -285,7 +382,9 @@ export default function Navbar({ categories }: { categories: Category[] }) {
                 Logout
               </button>
             </div>
-          ) : status === "unauthenticated" ? (
+          )}
+
+          {status === "unauthenticated" && (
             <div className="p-4 grid grid-cols-2 gap-3">
               <Link
                 href="/login"
@@ -302,7 +401,7 @@ export default function Navbar({ categories }: { categories: Category[] }) {
                 Sign Up
               </Link>
             </div>
-          ) : null}
+          )}
 
           <Link
             href="/contact"
