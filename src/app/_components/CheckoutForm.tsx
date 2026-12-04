@@ -21,6 +21,8 @@ import {
   LuWallet,
 } from "react-icons/lu";
 import { onlinePayment, cashOrder } from "@/actions/checkout.action";
+import { useCart } from "@/context/Cart.context";
+import { showError } from "@/lib/toast";
 
 type PaymentMethod = "cash" | "online";
 const FREE_SHIPPING_THRESHOLD = 500;
@@ -61,7 +63,8 @@ function getItemsLabel(count: number) {
 }
 
 export default function CheckoutForm({ cart }: { cart: CartResponse | null }) {
-const router = useRouter();
+  const router = useRouter();
+  const { clearIds } = useCart();
 
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>("cash");
 
@@ -75,22 +78,32 @@ const router = useRouter();
   });
 
   async function submitData(data: checkoutSchemaType) {
+    const cartId = cart?.cartId;
+    if (!cartId) {
+      showError("Your cart is empty");
+      return;
+    }
+
     if (paymentMethod === "online") {
       const res = await onlinePayment(
-        cart?.cartId,
+        cartId,
         data,
         `${window.location.origin}/allorders`,
       );
-
       if (res.status === "success") {
-        window.location.href = res.session.url;
-        return;
+        window.location.assign(res.session.url);
+      } else {
+        showError(res.message ?? "Payment failed");
       }
-
+      return;
     }
-    const res = await cashOrder(cart?.cartId, data);
+
+    const res = await cashOrder(cartId, data);
     if (res.status === "success") {
+      clearIds();
       router.push("/myorder");
+    } else {
+      showError(res.message ?? "Could not place order");
     }
   }
 
