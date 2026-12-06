@@ -1,6 +1,7 @@
 import { decode } from "next-auth/jwt";
 import { cookies } from "next/headers";
 
+console.log("secret loaded?", !!process.env.NEXTAUTH_SECRET);
 export async function getMyToken() {
   const cookie = await cookies();
   const myToken =
