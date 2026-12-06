@@ -1,14 +1,13 @@
 "use client";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { FaLock } from "react-icons/fa6";
 import {
   newPasswordSchema,
   type NewPasswordData,
 } from "@/schemas/forgot-password.schema";
 import { resetPassword } from "@/actions/forgot-password.action";
 import { showError, showSuccess } from "@/lib/toast";
-import IconField from "./IconField";
+import PasswordField from "./PasswordField";
 import SubmitButton from "./SubmitButton";
 
 export default function PasswordStep({
@@ -33,28 +32,24 @@ export default function PasswordStep({
       showError("Reset failed", res.message);
       return;
     }
-    showSuccess("Password updated", "You can sign in now");
+    showSuccess("Password updated", "Redirecting you to sign in...");
     onDone();
   }
 
   return (
     <form noValidate onSubmit={handleSubmit(onSubmit)} className="space-y-6">
-      <IconField
-        id="newPassword"
+      <PasswordField
+        id="password"
         label="New Password"
-        icon={FaLock}
-        type="password"
-        placeholder="Enter a new password"
+        placeholder="Enter new password"
         autoComplete="new-password"
         error={errors.newPassword?.message}
         {...register("newPassword")}
       />
-      <IconField
-        id="rePassword"
+      <PasswordField
+        id="confirmPassword"
         label="Confirm Password"
-        icon={FaLock}
-        type="password"
-        placeholder="Confirm your new password"
+        placeholder="Confirm new password"
         autoComplete="new-password"
         error={errors.rePassword?.message}
         {...register("rePassword")}

@@ -1,7 +1,8 @@
 "use client";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { FaKey } from "react-icons/fa6";
+import { FaArrowLeft, FaShieldHalved } from "react-icons/fa6";
 import { codeSchema, type CodeData } from "@/schemas/forgot-password.schema";
 import {
   sendResetCode,
@@ -20,6 +21,8 @@ export default function CodeStep({
   onDone: () => void;
   onChangeEmail: () => void;
 }) {
+  const [resending, setResending] = useState(false);
+
   const {
     register,
     handleSubmit,
@@ -35,51 +38,66 @@ export default function CodeStep({
       showError("Invalid code", res.message);
       return;
     }
+    showSuccess("Code verified", "Now choose a new password");
     onDone();
   }
 
   async function resend() {
-    const res = await sendResetCode(email);
-    if (res.status === "success") showSuccess("Code resent", "Check your email");
-    else showError("Could not resend", res.message);
+    setResending(true);
+    try {
+      const res = await sendResetCode(email);
+      if (res.status === "success") {
+        showSuccess("Code resent", "Check your email again");
+      } else {
+        showError("Could not resend code", res.message);
+      }
+    } finally {
+      setResending(false);
+    }
   }
 
   return (
     <form noValidate onSubmit={handleSubmit(onSubmit)} className="space-y-6">
-      <p className="text-center text-sm text-gray-500">
-        Code sent to <span className="font-medium text-gray-800">{email}</span>
-      </p>
-
       <IconField
         id="resetCode"
-        label="Reset Code"
-        icon={FaKey}
+        label="Verification Code"
+        icon={FaShieldHalved}
+        type="text"
         inputMode="numeric"
         maxLength={6}
-        placeholder="123456"
+        placeholder="••••••"
         autoComplete="one-time-code"
+        className="text-center font-mono text-2xl tracking-[0.5em]"
         error={errors.resetCode?.message}
         {...register("resetCode")}
       />
+
+      <div className="text-center">
+        <p className="text-sm text-gray-500">
+          Didn&apos;t receive the code?{" "}
+          <button
+            type="button"
+            onClick={resend}
+            disabled={resending}
+            className="font-semibold text-primary-600 transition-colors hover:text-primary-700 disabled:opacity-50"
+          >
+            {resending ? "Sending..." : "Resend Code"}
+          </button>
+        </p>
+      </div>
 
       <SubmitButton loading={isSubmitting} loadingText="Verifying...">
         Verify Code
       </SubmitButton>
 
-      <div className="flex justify-between text-sm">
-        <button
-          type="button"
-          onClick={resend}
-          className="font-medium text-primary-600 hover:underline"
-        >
-          Resend code
-        </button>
+      <div className="text-center">
         <button
           type="button"
           onClick={onChangeEmail}
-          className="text-gray-500 hover:underline"
+          className="inline-flex items-center gap-2 text-sm font-medium text-gray-500 transition-colors hover:text-primary-600"
         >
-          Change email
+          <FaArrowLeft className="text-xs" aria-hidden />
+          Change email address
         </button>
       </div>
     </form>

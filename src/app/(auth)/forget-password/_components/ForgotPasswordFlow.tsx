@@ -1,33 +1,34 @@
 "use client";
 import { useState } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { FaArrowLeft } from "react-icons/fa6";
 import StepIndicator, { type Step } from "./StepIndicator";
 import EmailStep from "./EmailStep";
 import CodeStep from "./CodeStep";
 import PasswordStep from "./PasswordStep";
 
-const headings: Record<Step, { title: string; text: string }> = {
-  email: {
+const headings: Record<
+  Step,
+  (email: string) => { title: string; text: string }
+> = {
+  email: () => ({
     title: "Forgot Password?",
     text: "No worries, we'll send you a reset code",
-  },
-  code: {
-    title: "Check your email",
-    text: "Enter the 6-digit code we sent you",
-  },
-  password: {
-    title: "Create a new password",
-    text: "Choose a strong password you haven't used before",
-  },
+  }),
+  code: (email) => ({
+    title: "Check Your Email",
+    text: `Enter the 6-digit code sent to ${email}`,
+  }),
+  password: () => ({
+    title: "Create New Password",
+    text: "Your new password must be different from previous passwords",
+  }),
 };
 
 export default function ForgotPasswordFlow() {
   const router = useRouter();
   const [step, setStep] = useState<Step>("email");
   const [email, setEmail] = useState("");
-  const { title, text } = headings[step];
+  const { title, text } = headings[step](email);
 
   return (
     <section className="w-full rounded-2xl bg-white p-8 shadow-xl lg:p-12">
@@ -49,6 +50,7 @@ export default function ForgotPasswordFlow() {
           }}
         />
       )}
+
       {step === "code" && (
         <CodeStep
           email={email}
@@ -56,31 +58,10 @@ export default function ForgotPasswordFlow() {
           onChangeEmail={() => setStep("email")}
         />
       )}
+
       {step === "password" && (
         <PasswordStep email={email} onDone={() => router.push("/login")} />
       )}
-
-      <div className="mt-6 text-center">
-        <Link
-          href="/login"
-          className="inline-flex items-center gap-2 text-sm font-medium text-primary-600 transition-colors hover:text-primary-700"
-        >
-          <FaArrowLeft className="text-xs" aria-hidden />
-          Back to Sign In
-        </Link>
-      </div>
-
-      <div className="mt-8 border-t border-gray-100 pt-6 text-center">
-        <p className="text-gray-600">
-          Remember your password?{" "}
-          <Link
-            href="/login"
-            className="font-semibold text-primary-600 transition-colors hover:text-primary-700"
-          >
-            Sign In
-          </Link>
-        </p>
-      </div>
     </section>
   );
 }

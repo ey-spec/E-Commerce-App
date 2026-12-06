@@ -1,5 +1,5 @@
 import type { IconType } from "react-icons";
-import { FaEnvelope, FaKey, FaLock } from "react-icons/fa6";
+import { FaCheck, FaEnvelope, FaKey, FaLock } from "react-icons/fa6";
 
 export type Step = "email" | "code" | "password";
 
@@ -39,7 +39,11 @@ export default function StepIndicator({ current }: { current: Step }) {
             <div
               className={`flex size-10 items-center justify-center rounded-full text-sm font-semibold transition-all duration-300 ${circleStyles[state]}`}
             >
-              <Icon className="text-xs" aria-hidden />
+              {state === "done" ? (
+                <FaCheck aria-hidden />
+              ) : (
+                <Icon className="text-xs" aria-hidden />
+              )}
             </div>
             {!isLast && (
               <div
