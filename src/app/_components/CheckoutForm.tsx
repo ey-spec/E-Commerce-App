@@ -88,7 +88,7 @@ export default function CheckoutForm({ cart }: { cart: CartResponse | null }) {
       const res = await onlinePayment(
         cartId,
         data,
-        `${window.location.origin}/allorders`,
+        `${window.location.origin}/myorder`,
       );
       if (res.status === "success") {
         window.location.assign(res.session.url);

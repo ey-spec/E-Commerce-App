@@ -358,7 +358,7 @@ export default function Navbar({ categories }: { categories: Category[] }) {
             </Link>
             {status === "authenticated" && (
               <Link
-                href="/allorders"
+                href="/myorder"
                 onClick={close}
                 className="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary-50 transition-colors"
               >

@@ -36,7 +36,7 @@ export const config = {
     "/cart/:path*",
     "/wishlist/:path*",
     "/checkout/:path*",
-    "/allorders/:path*",
+    "/myorder/:path*",
     "/login",
     "/register",
   ],
