@@ -1,5 +1,5 @@
 import type { CartResponse } from "../types/cart";
-import { getMyToken } from "@/utils";
+import { getMyToken } from "@/lib/utils";
 
 export async function getCartItems(): Promise<CartResponse | null> {
   const token = await getMyToken();

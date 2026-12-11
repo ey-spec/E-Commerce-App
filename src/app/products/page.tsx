@@ -10,7 +10,7 @@ import {
 } from "react-icons/fa6";
 import { getproducts } from "@/api/services/products.service";
 import { getCategories } from "@/api/services/categories.service";
-import { getSubCategory } from "@/api/services/subCat.service";
+import { getSubCategory } from "@/api/services/subcategories.service";
 import { getBrand } from "@/api/services/brands.service";
 
 

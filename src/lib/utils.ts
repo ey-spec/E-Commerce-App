@@ -1,1 +1,19 @@
+import { decode } from "next-auth/jwt";
+import { cookies } from "next/headers";
 export { cn } from "cn"
+
+console.log("secret loaded?", !!process.env.NEXTAUTH_SECRET);
+export async function getMyToken() {
+  const cookie = await cookies();
+  const myToken =
+    cookie.get("__Secure-next-auth.session-token")?.value ??
+    cookie.get("next-auth.session-token")?.value;
+
+  if (!myToken) return undefined;
+
+  const decodedToken = await decode({
+    token: myToken,
+    secret: process.env.NEXTAUTH_SECRET!,
+  });
+  return decodedToken?.routeToken;
+}

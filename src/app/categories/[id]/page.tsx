@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, FolderOpen } from "lucide-react";
 import { getCategories } from "@/api/services/categories.service";
-import { getSubCategories } from "@/api/services/subCat.service";
+import { getSubCategories } from "@/api/services/subcategories.service";
 
 export default async function CategoryPage({
   params,

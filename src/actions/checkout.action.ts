@@ -1,7 +1,7 @@
 "use server";
 
 import { checkoutSchemaType } from "@/schemas/checkout.schema";
-import { getMyToken } from "@/utils";
+import { getMyToken } from "@/lib/utils";
 
 export async function onlinePayment(
   cartId: string,

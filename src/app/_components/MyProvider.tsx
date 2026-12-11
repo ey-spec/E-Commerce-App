@@ -1,7 +1,7 @@
 "use client";
 import { SessionProvider } from "next-auth/react";
 import { WishlistProvider } from "@/context/WishlistContext";
-import { CartProvider } from "@/context/Cart.context";
+import { CartProvider } from "@/context/CartContext";
 
 export default function MyProvider({
   children,

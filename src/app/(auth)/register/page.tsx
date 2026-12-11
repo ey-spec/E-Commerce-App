@@ -12,13 +12,11 @@ import {
 import reviewAuthor from "@/../public/review-author.png";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { RegisterFormData, registerSchema } from "@/schemas/register.scehma";
+import { RegisterFormData, registerSchema } from "@/schemas/register.schema";
 import { useForm } from "react-hook-form";
 import { showError, showSuccess } from "@/lib/toast";
 import { useRouter } from "next/navigation";
 import { registerUser } from "@/actions/auth.action";
-
-
 
 const perks = [
   {

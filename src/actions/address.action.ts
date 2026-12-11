@@ -1,5 +1,5 @@
 "use server";
-import { getMyToken } from "@/utils";
+import { getMyToken } from "@/lib/utils";
 import { addressSchemaType } from "@/schemas/address.schema";
 import { revalidatePath } from "next/cache";
 

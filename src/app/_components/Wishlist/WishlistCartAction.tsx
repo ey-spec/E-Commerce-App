@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { FaCartShopping } from "react-icons/fa6";
 import { Check } from "lucide-react";
-import { useCart } from "@/context/Cart.context";
+import { useCart } from "@/context/CartContext";
 import AddToCartBtn from "../Cart/AddToCartBtn";
 
 

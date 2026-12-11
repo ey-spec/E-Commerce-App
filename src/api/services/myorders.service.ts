@@ -1,4 +1,4 @@
-import { getMyToken } from '@/utils';
+import { getMyToken } from '@/lib/utils';
 
 export async function myOrders(userId: string) {
   const token = await getMyToken();

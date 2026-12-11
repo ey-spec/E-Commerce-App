@@ -2,7 +2,7 @@
 import { useState, type ReactNode } from "react";
 import { clearCart } from "@/actions/cart.action";
 import { showError, showSuccess } from "@/lib/toast";
-import { useCart } from "@/context/Cart.context";
+import { useCart } from "@/context/CartContext";
 
 type Props = {
   className?: string;

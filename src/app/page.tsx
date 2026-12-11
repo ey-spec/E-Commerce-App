@@ -1,6 +1,6 @@
 import Image from "next/image";
 import TopBar from "./_components/Home/TopBar";
-import HeroSlide from "./_components/Home/HerloSlide";
+import HeroSlide from "./_components/Home/HeroSlide";
 import Carousel from "./_components/Carousel";
 import CategoriesSection from "./_components/Home/ShopByCategories";
 import PromoBanners from "./_components/Home/AdsCards";

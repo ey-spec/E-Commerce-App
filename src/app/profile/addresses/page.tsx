@@ -1,6 +1,6 @@
-import { userAddress } from "@/api/services/getaddress.service";
+import { userAddress } from "@/api/services/address.service";
 import { Suspense } from "react";
-import AddressList from './../_address/AddressList';
+import AddressList from './../_components/AddressList';
 
 
 

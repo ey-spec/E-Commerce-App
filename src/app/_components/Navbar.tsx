@@ -27,7 +27,7 @@ import {
 } from "@/components/ui/sheet";
 import { signOut, useSession } from "next-auth/react";
 import { useWishlist } from "@/context/WishlistContext";
-import { useCart } from "@/context/Cart.context";
+import { useCart } from "@/context/CartContext";
 import { Category } from "@/api/types/category";
 
 const navLinks = [

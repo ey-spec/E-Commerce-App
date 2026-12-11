@@ -189,7 +189,7 @@ export default function LoginPage() {
                   Password
                 </label>
                 <Link
-                  href="/forget-password"
+                  href="/forgot-password"
                   className="text-sm text-primary-600 hover:text-primary-700 font-medium"
                 >
                   Forgot Password?

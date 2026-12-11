@@ -1,4 +1,4 @@
-import { getMyToken } from '@/utils';
+import { getMyToken } from '@/lib/utils';
 import { Address } from '../types/address';
 export async function getAddress(id: string): Promise<Address | null> {
   const token = await getMyToken();

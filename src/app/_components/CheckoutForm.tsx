@@ -21,7 +21,7 @@ import {
   LuWallet,
 } from "react-icons/lu";
 import { onlinePayment, cashOrder } from "@/actions/checkout.action";
-import { useCart } from "@/context/Cart.context";
+import { useCart } from "@/context/CartContext";
 import { showError } from "@/lib/toast";
 
 type PaymentMethod = "cash" | "online";

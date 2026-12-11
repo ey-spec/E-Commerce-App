@@ -1,6 +1,6 @@
 "use server";
 import { getCartItems } from "@/api/services/cart.service";
-import { getMyToken } from "@/utils";
+import { getMyToken } from "@/lib/utils";
 import { revalidatePath } from "next/cache";
 
 const BASE_URL = "https://ecommerce.routemisr.com/api/v1";

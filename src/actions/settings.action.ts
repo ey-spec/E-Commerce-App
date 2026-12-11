@@ -1,6 +1,6 @@
 "use server";
 
-import { getMyToken } from "@/utils";
+import { getMyToken } from "@/lib/utils";
 
 export async function changePassword(values: PasswordValues) {
   const token = await getMyToken();

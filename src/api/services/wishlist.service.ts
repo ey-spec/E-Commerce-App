@@ -1,4 +1,4 @@
-import { getMyToken } from "@/utils";
+import { getMyToken } from "@/lib/utils";
 import { WishlistResponse } from "../types/wishlist";
 
 export async function getWishlist(): Promise<WishlistResponse | null> {

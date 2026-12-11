@@ -1,7 +1,7 @@
 "use client";
 import { FaHeart, FaRegHeart } from "react-icons/fa6";
 import { useWishlist } from "@/context/WishlistContext";
-import WishlistButton from "./AddTpWishlistBtn";
+import WishlistButton from "./AddToWishlistBtn";
 import RemoveWishlistButton from "./RemoveWishlistButton";
 
 export default function DetailsHeart({ productId }: { productId: string }) {
